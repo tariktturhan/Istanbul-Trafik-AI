@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+venv/
+.venv/
+*.egg-info/
+
+# Node / Expo
+node_modules/
+.expo/
+dist/
+web-build/
+
+# Ortam değişkenleri (gerçek IP / anahtarlar)
+.env
+.env.local
+!.env.example
+
+# Büyük ham veri (GitHub 100 MB sınırını aşıyor)
+backend/data/raw/*
+backend/data/processed/
+backend/artifacts/
+
+# Editör / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+!backend/data/raw/README.md

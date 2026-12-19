@@ -1,0 +1,143 @@
+{
+  "_note": "Bağımsız inference yapılandırması. Tatil listesi config/p1_protocol.json'dan kopyalandı (verified: false). Liste kapsamı dışındaki tarihlerde davranış holiday_out_of_range_policy ile belirlenir (sessiz 0 yok).",
+  "registry_dir": "models/xgb_v003_traffic_only",
+  "source_protocol_sha256": "7104218d9fe97c5ab922411770fd56cbe30b96aacd83f18bcaca8dbd7a70b1e3",
+  "public_holidays": {
+    "verified": false,
+    "_source_note": "Resmî Gazete / 2429 sayılı Kanun'dan doğrulanmalı. Dini bayram tarihleri Diyanet takvimine göre girildi.",
+    "full_day": [
+      "2024-01-01",
+      "2024-04-10",
+      "2024-04-11",
+      "2024-04-12",
+      "2024-04-23",
+      "2024-05-01",
+      "2024-05-19",
+      "2024-06-16",
+      "2024-06-17",
+      "2024-06-18",
+      "2024-06-19",
+      "2024-07-15",
+      "2024-08-30",
+      "2024-10-29",
+      "2025-01-01"
+    ],
+    "half_day_eve": [
+      "2024-04-09",
+      "2024-06-15",
+      "2024-10-28"
+    ]
+  },
+  "holiday_list_covers": [
+    "2024-01-01",
+    "2025-01-31"
+  ],
+  "speed_lags_h": [
+    1,
+    2,
+    3,
+    6,
+    12,
+    24,
+    168
+  ],
+  "vehicle_lags_h": [
+    1,
+    24
+  ],
+  "rolling_windows_h": [
+    3,
+    6,
+    24
+  ],
+  "history_hours_required": 168,
+  "horizons_h": [
+    1,
+    3,
+    6
+  ],
+  "policy": {
+    "invalid_geohash": "hata: error/invalid_geohash (6 karakter geohash base32 bekleniyor)",
+    "unknown_cell": "hata: error/unknown_cell (dondurulmuş 2.458 hücrelik envanterde yok)",
+    "ineligible_cell": "hata: error/ineligible_cell (envanterde var, P1 train kapsaması < 0.5; model bu hücrelerle eğitilmedi/doğrulanmadı)",
+    "speed_t_missing": "hata: error/no_observation_at_reference_hour (model t'de gözlem olmadan eğitilmedi)",
+    "duplicate_hour": "hata: error/duplicate_history",
+    "other_missing_history": "NaN (eğitimdeki gibi) + missing_features + history_gaps + quality_flags",
+    "history_after_reference_hour": "hiç istenmez/okunmaz; kaynak t sonrası satır döndürürse FutureDataAccessError",
+    "holiday_out_of_range": "holiday_out_of_range_policy"
+  },
+  "timezone": {
+    "local": "Europe/Istanbul",
+    "naive_inputs_are": "Europe/Istanbul",
+    "verified": false,
+    "_note": "tz bilgili girdiler Europe/Istanbul'a çevrilip naive yapılır. Türkiye 2016'dan beri sabit UTC+3."
+  },
+  "holiday_out_of_range_policy": "warn",
+  "_holiday_policy_note": "'warn': bayraklar 0 verilir ama status 'ok/holiday_calendar_not_covered' (veya partial_history), quality_flags ve uyarı ile açıkça işaretlenir. 'error': tahmin üretilmez (status 'error/holiday_calendar_not_covered').",
+  "eligibility": {
+    "rule": "P1 train [2024-02-01, 2024-11-01) kapsaması ≥ 0.5",
+    "n_eligible": 2404,
+    "source": "data/processed/citywide_p1/cell_eligibility.parquet",
+    "ineligible_cells": [
+      "sx7cwt",
+      "sx7ftv",
+      "sxk1fn",
+      "sxk1rx",
+      "sxk1ry",
+      "sxk3b9",
+      "sxk3hf",
+      "sxk3tr",
+      "sxk452",
+      "sxk4h4",
+      "sxk4hf",
+      "sxk4nn",
+      "sxk604",
+      "sxk67j",
+      "sxk6k1",
+      "sxk6p7",
+      "sxk6q6",
+      "sxk6r9",
+      "sxk6t5",
+      "sxk6tg",
+      "sxk6x9",
+      "sxk8y9",
+      "sxk8zu",
+      "sxk97b",
+      "sxk9kq",
+      "sxk9ud",
+      "sxk9vx",
+      "sxk9xf",
+      "sxk9y6",
+      "sxkb6r",
+      "sxkb6v",
+      "sxkbbr",
+      "sxkbek",
+      "sxkbem",
+      "sxkbfr",
+      "sxkbhc",
+      "sxkbhq",
+      "sxkbmc",
+      "sxkbvp",
+      "sxkc16",
+      "sxkcgv",
+      "sxkcgw",
+      "sxkd19",
+      "sxkd4d",
+      "sxkd79",
+      "sxkdht",
+      "sxkdhw",
+      "sxkdk1",
+      "sxkdk9",
+      "sxkdm1",
+      "sxkdss",
+      "sxkdt2",
+      "sxm40t",
+      "sxm40y"
+    ]
+  },
+  "quality_thresholds": {
+    "low_coverage_24h": 0.5,
+    "low_coverage_168h": 0.5
+  },
+  "demo_max_time": "2024-11-30 23:00"
+}

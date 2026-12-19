@@ -1,0 +1,44 @@
+{
+  "reference_time": "2024-11-12 17:00:00",
+  "issue_time": "2024-11-12 18:00:00",
+  "cells": {
+    "sxk8zb": "D1",
+    "sxkb8x": "D2",
+    "sxk3xg": "T1",
+    "sxk98e": "T2",
+    "sx7cwy": "kısmi geçmiş"
+  },
+  "experiment_reference_predictions_v003": {
+    "h1": {
+      "sx7cwy": 88.58268737792969,
+      "sxk3xg": 34.816192626953125,
+      "sxk8zb": 33.70989227294922,
+      "sxk98e": 24.037485122680664,
+      "sxkb8x": 38.78694534301758
+    },
+    "h3": {
+      "sx7cwy": 82.32274627685547,
+      "sxk3xg": 47.233245849609375,
+      "sxk8zb": 49.40321350097656,
+      "sxk98e": 37.98760986328125,
+      "sxkb8x": 52.47940444946289
+    },
+    "h6": {
+      "sx7cwy": 84.67969512939453,
+      "sxk3xg": 72.7134780883789,
+      "sxk8zb": 64.19564056396484,
+      "sxk98e": 41.500022888183594,
+      "sxkb8x": 66.49199676513672
+    }
+  },
+  "coverage_168h": {
+    "sxk8zb": 1.0,
+    "sxkb8x": 1.0,
+    "sxk3xg": 1.0,
+    "sxk98e": 1.0,
+    "sx7cwy": 0.8994
+  },
+  "rows": 828,
+  "max_time_guard": "2024-11-30 23:00",
+  "source": "data/processed/traffic_parquet (İBB Saatlik Trafik Yoğunluk, Kasım 2024), yalnızca 4 sütun"
+}

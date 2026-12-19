@@ -1,0 +1,368 @@
+{
+  "model": "xgb_v003_traffic_only",
+  "status": "frozen_candidate (production DEĞİL)",
+  "features": [
+    {
+      "index": 0,
+      "name": "hour",
+      "dtype": "float32",
+      "group": "takvim",
+      "description": "t'nin saati (0–23)",
+      "missing": "NaN (XGBoost yerel; imputasyon yok)"
+    },
+    {
+      "index": 1,
+      "name": "dayofweek",
+      "dtype": "float32",
+      "group": "takvim",
+      "description": "t'nin haftanın günü (0=Pzt)",
+      "missing": "NaN (XGBoost yerel; imputasyon yok)"
+    },
+    {
+      "index": 2,
+      "name": "is_weekend",
+      "dtype": "float32",
+      "group": "takvim",
+      "description": "Cmt/Paz",
+      "missing": "NaN (XGBoost yerel; imputasyon yok)"
+    },
+    {
+      "index": 3,
+      "name": "is_public_holiday",
+      "dtype": "float32",
+      "group": "takvim",
+      "description": "resmî tatil (config, doğrulanmadı)",
+      "missing": "NaN (XGBoost yerel; imputasyon yok)"
+    },
+    {
+      "index": 4,
+      "name": "is_holiday_eve",
+      "dtype": "float32",
+      "group": "takvim",
+      "description": "arife yarım gün",
+      "missing": "NaN (XGBoost yerel; imputasyon yok)"
+    },
+    {
+      "index": 5,
+      "name": "hour_sin",
+      "dtype": "float32",
+      "group": "takvim",
+      "description": "sin(2π·saat/24)",
+      "missing": "NaN (XGBoost yerel; imputasyon yok)"
+    },
+    {
+      "index": 6,
+      "name": "hour_cos",
+      "dtype": "float32",
+      "group": "takvim",
+      "description": "cos(2π·saat/24)",
+      "missing": "NaN (XGBoost yerel; imputasyon yok)"
+    },
+    {
+      "index": 7,
+      "name": "dow_sin",
+      "dtype": "float32",
+      "group": "takvim",
+      "description": "sin(2π·gün/7)",
+      "missing": "NaN (XGBoost yerel; imputasyon yok)"
+    },
+    {
+      "index": 8,
+      "name": "dow_cos",
+      "dtype": "float32",
+      "group": "takvim",
+      "description": "cos(2π·gün/7)",
+      "missing": "NaN (XGBoost yerel; imputasyon yok)"
+    },
+    {
+      "index": 9,
+      "name": "speed_t",
+      "dtype": "float32",
+      "group": "geçmiş hız",
+      "description": "t saatinin ham AVERAGE_SPEED'i",
+      "missing": "NaN (XGBoost yerel; imputasyon yok)"
+    },
+    {
+      "index": 10,
+      "name": "speed_lag_1h",
+      "dtype": "float32",
+      "group": "geçmiş hız",
+      "description": "aynı hücrenin t−1 saat hızı",
+      "missing": "NaN (XGBoost yerel; imputasyon yok)"
+    },
+    {
+      "index": 11,
+      "name": "speed_lag_2h",
+      "dtype": "float32",
+      "group": "geçmiş hız",
+      "description": "aynı hücrenin t−2 saat hızı",
+      "missing": "NaN (XGBoost yerel; imputasyon yok)"
+    },
+    {
+      "index": 12,
+      "name": "speed_lag_3h",
+      "dtype": "float32",
+      "group": "geçmiş hız",
+      "description": "aynı hücrenin t−3 saat hızı",
+      "missing": "NaN (XGBoost yerel; imputasyon yok)"
+    },
+    {
+      "index": 13,
+      "name": "speed_lag_6h",
+      "dtype": "float32",
+      "group": "geçmiş hız",
+      "description": "aynı hücrenin t−6 saat hızı",
+      "missing": "NaN (XGBoost yerel; imputasyon yok)"
+    },
+    {
+      "index": 14,
+      "name": "speed_lag_12h",
+      "dtype": "float32",
+      "group": "geçmiş hız",
+      "description": "aynı hücrenin t−12 saat hızı",
+      "missing": "NaN (XGBoost yerel; imputasyon yok)"
+    },
+    {
+      "index": 15,
+      "name": "speed_lag_24h",
+      "dtype": "float32",
+      "group": "geçmiş hız",
+      "description": "aynı hücrenin t−24 saat hızı",
+      "missing": "NaN (XGBoost yerel; imputasyon yok)"
+    },
+    {
+      "index": 16,
+      "name": "speed_lag_168h",
+      "dtype": "float32",
+      "group": "geçmiş hız",
+      "description": "aynı hücrenin t−168 saat hızı",
+      "missing": "NaN (XGBoost yerel; imputasyon yok)"
+    },
+    {
+      "index": 17,
+      "name": "vehicles_t",
+      "dtype": "float32",
+      "group": "araç/gözlem",
+      "description": "t saatinin ham NUMBER_OF_VEHICLES'ı",
+      "missing": "NaN (XGBoost yerel; imputasyon yok)"
+    },
+    {
+      "index": 18,
+      "name": "vehicles_lag_1h",
+      "dtype": "float32",
+      "group": "araç/gözlem",
+      "description": "aynı hücrenin t−1 saat araç sayısı",
+      "missing": "NaN (XGBoost yerel; imputasyon yok)"
+    },
+    {
+      "index": 19,
+      "name": "vehicles_lag_24h",
+      "dtype": "float32",
+      "group": "araç/gözlem",
+      "description": "aynı hücrenin t−24 saat araç sayısı",
+      "missing": "NaN (XGBoost yerel; imputasyon yok)"
+    },
+    {
+      "index": 20,
+      "name": "speed_diff_1h",
+      "dtype": "float32",
+      "group": "geçmiş hız",
+      "description": "speed_t − speed_lag_1h",
+      "missing": "NaN (XGBoost yerel; imputasyon yok)"
+    },
+    {
+      "index": 21,
+      "name": "speed_roll_mean_3h",
+      "dtype": "float32",
+      "group": "geçmiş hız",
+      "description": "[t−w+1, t] penceresindeki gözlenmiş değerlerin istatistiği",
+      "missing": "NaN (XGBoost yerel; imputasyon yok)"
+    },
+    {
+      "index": 22,
+      "name": "speed_roll_std_3h",
+      "dtype": "float32",
+      "group": "geçmiş hız",
+      "description": "[t−w+1, t] penceresindeki gözlenmiş değerlerin istatistiği",
+      "missing": "NaN (XGBoost yerel; imputasyon yok)"
+    },
+    {
+      "index": 23,
+      "name": "obs_count_3h",
+      "dtype": "float32",
+      "group": "araç/gözlem",
+      "description": "[t−w+1, t] penceresindeki gözlenen saat sayısı",
+      "missing": "NaN (XGBoost yerel; imputasyon yok)"
+    },
+    {
+      "index": 24,
+      "name": "speed_roll_mean_6h",
+      "dtype": "float32",
+      "group": "geçmiş hız",
+      "description": "[t−w+1, t] penceresindeki gözlenmiş değerlerin istatistiği",
+      "missing": "NaN (XGBoost yerel; imputasyon yok)"
+    },
+    {
+      "index": 25,
+      "name": "speed_roll_std_6h",
+      "dtype": "float32",
+      "group": "geçmiş hız",
+      "description": "[t−w+1, t] penceresindeki gözlenmiş değerlerin istatistiği",
+      "missing": "NaN (XGBoost yerel; imputasyon yok)"
+    },
+    {
+      "index": 26,
+      "name": "obs_count_6h",
+      "dtype": "float32",
+      "group": "araç/gözlem",
+      "description": "[t−w+1, t] penceresindeki gözlenen saat sayısı",
+      "missing": "NaN (XGBoost yerel; imputasyon yok)"
+    },
+    {
+      "index": 27,
+      "name": "speed_roll_mean_24h",
+      "dtype": "float32",
+      "group": "geçmiş hız",
+      "description": "[t−w+1, t] penceresindeki gözlenmiş değerlerin istatistiği",
+      "missing": "NaN (XGBoost yerel; imputasyon yok)"
+    },
+    {
+      "index": 28,
+      "name": "speed_roll_std_24h",
+      "dtype": "float32",
+      "group": "geçmiş hız",
+      "description": "[t−w+1, t] penceresindeki gözlenmiş değerlerin istatistiği",
+      "missing": "NaN (XGBoost yerel; imputasyon yok)"
+    },
+    {
+      "index": 29,
+      "name": "obs_count_24h",
+      "dtype": "float32",
+      "group": "araç/gözlem",
+      "description": "[t−w+1, t] penceresindeki gözlenen saat sayısı",
+      "missing": "NaN (XGBoost yerel; imputasyon yok)"
+    },
+    {
+      "index": 30,
+      "name": "speed_roll_min_24h",
+      "dtype": "float32",
+      "group": "geçmiş hız",
+      "description": "[t−w+1, t] penceresindeki gözlenmiş değerlerin istatistiği",
+      "missing": "NaN (XGBoost yerel; imputasyon yok)"
+    },
+    {
+      "index": 31,
+      "name": "speed_roll_max_24h",
+      "dtype": "float32",
+      "group": "geçmiş hız",
+      "description": "[t−w+1, t] penceresindeki gözlenmiş değerlerin istatistiği",
+      "missing": "NaN (XGBoost yerel; imputasyon yok)"
+    },
+    {
+      "index": 32,
+      "name": "vehicles_roll_mean_24h",
+      "dtype": "float32",
+      "group": "araç/gözlem",
+      "description": "[t−w+1, t] penceresindeki gözlenmiş değerlerin istatistiği",
+      "missing": "NaN (XGBoost yerel; imputasyon yok)"
+    },
+    {
+      "index": 33,
+      "name": "cell_lat",
+      "dtype": "float32",
+      "group": "konum/hücre (train-only)",
+      "description": "geohash merkezi enlemi",
+      "missing": "NaN (XGBoost yerel; imputasyon yok)"
+    },
+    {
+      "index": 34,
+      "name": "cell_lon",
+      "dtype": "float32",
+      "group": "konum/hücre (train-only)",
+      "description": "geohash merkezi boylamı",
+      "missing": "NaN (XGBoost yerel; imputasyon yok)"
+    },
+    {
+      "index": 35,
+      "name": "cell_train_speed_mean",
+      "dtype": "float32",
+      "group": "konum/hücre (train-only)",
+      "description": "hücrenin P1 train dönemindeki ortalama hızı",
+      "missing": "NaN (XGBoost yerel; imputasyon yok)"
+    },
+    {
+      "index": 36,
+      "name": "cell_train_speed_p15",
+      "dtype": "float32",
+      "group": "konum/hücre (train-only)",
+      "description": "train p15 hızı",
+      "missing": "NaN (XGBoost yerel; imputasyon yok)"
+    },
+    {
+      "index": 37,
+      "name": "cell_train_speed_p85",
+      "dtype": "float32",
+      "group": "konum/hücre (train-only)",
+      "description": "train p85 hızı",
+      "missing": "NaN (XGBoost yerel; imputasyon yok)"
+    },
+    {
+      "index": 38,
+      "name": "cell_train_vehicles_mean",
+      "dtype": "float32",
+      "group": "konum/hücre (train-only)",
+      "description": "train ortalama araç sayısı",
+      "missing": "NaN (XGBoost yerel; imputasyon yok)"
+    },
+    {
+      "index": 39,
+      "name": "speed_target_daily_lag",
+      "dtype": "float32",
+      "group": "hedefe hizalı mevsimsel",
+      "description": "aynı hücrenin t+h−24 hızı (hedefe hizalı)",
+      "missing": "NaN (XGBoost yerel; imputasyon yok)"
+    },
+    {
+      "index": 40,
+      "name": "speed_target_weekly_lag",
+      "dtype": "float32",
+      "group": "hedefe hizalı mevsimsel",
+      "description": "aynı hücrenin t+h−168 hızı (hedefe hizalı)",
+      "missing": "NaN (XGBoost yerel; imputasyon yok)"
+    }
+  ],
+  "n_features": 41,
+  "preprocessing": [
+    "Panel: geohash × saat tam ızgara (data/processed/citywide_p1/panel); eksik saat NaN, doldurma yok.",
+    "Geçmiş özellikler yalnızca ≤ t ölçümlerinden (gerçek saat ekseni üzerinde shift/rolling).",
+    "Hedefe hizalı lag'ler: traffic_parquet'ten birebir (geohash, t+h−24) ve (geohash, t+h−168) eşleşmesi; yoksa NaN.",
+    "Hücre özellikleri: cell_encoding.parquet (P1 train [2024-02-01, 2024-11-01) üzerinden; sha256 manifestte).",
+    "Ölçekleme/normalizasyon YOK (ağaç modeli). month_of_year, OSM, hava durumu, bayraklar ve eval_* özellik değildir.",
+    "Ufuk başına ayrı model: xgb_h1, xgb_h3, xgb_h6; özellik sırası tüm ufuklarda aynı (features[].index)."
+  ],
+  "time_semantics": {
+    "DATE_TIME": "t; ölçüm aralığı [t, t+1h) varsayımı (DOĞRULANMADI)",
+    "timezone": "naive, Europe/Istanbul varsayımı (DOĞRULANMADI)",
+    "issue_time": "t+1h (t saatinin ölçümü tamamlandığında)",
+    "target_time": "t+h (aralık [t+h, t+h+1h))"
+  },
+  "output": {
+    "columns": [
+      "model_version",
+      "geohash",
+      "DATE_TIME",
+      "horizon_h",
+      "target_time",
+      "pred_speed_kmh"
+    ],
+    "unit": "km/h",
+    "semantics": "aynı geohash hücresinin t+h saatindeki ortalama hızı (yön ayrımı yok; geohash ≠ yol segmenti)"
+  },
+  "shap": {
+    "method": "TreeSHAP (xgboost Booster.predict(pred_contribs=True))",
+    "additivity": "Σ katkılar + bias = ham tahmin (iterasyon aralığı modelin kaydedildiği hâl; save_best ile kısaltılmış)",
+    "missing_values": "NaN özelliklerin katkısı ağacın varsayılan yönüyle hesaplanır; açıklamada 'gözlem yok' olarak raporlanmalı",
+    "grouping": "feature 'group' alanı ile grup düzeyinde toplam katkı raporlanabilir",
+    "correlated_features": "speed_t, rolling ortalamalar ve lag'ler yüksek korelasyonlu; tekil katkılar yerine grup katkıları önerilir"
+  }
+}

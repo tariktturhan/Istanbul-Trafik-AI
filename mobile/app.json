@@ -1,0 +1,47 @@
+{
+  "expo": {
+    "name": "Istanbul Traffic AI",
+    "slug": "istanbul-traffic-ai",
+    "version": "0.4.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0B111E",
+    "splash": {
+      "backgroundColor": "#0B111E",
+      "resizeMode": "contain"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.istanbultraffic.ai",
+      "infoPlist": {
+        "NSAppTransportSecurity": {
+          "NSAllowsLocalNetworking": true
+        },
+        "NSLocationWhenInUseUsageDescription": "Rota başlangıcı ve seçili koridordaki anlık hız için konumunuza ihtiyaç duyuyoruz."
+      }
+    },
+    "android": {
+      "package": "com.istanbultraffic.ai",
+      "backgroundColor": "#0B111E",
+      "usesCleartextTraffic": true,
+      "config": {
+        "googleMaps": {
+          "apiKey": ""
+        }
+      }
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-asset",
+      "expo-status-bar",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Rota başlangıcı ve seçili koridordaki anlık hız için konumunuza ihtiyaç duyuyoruz."
+        }
+      ]
+    ]
+  }
+}

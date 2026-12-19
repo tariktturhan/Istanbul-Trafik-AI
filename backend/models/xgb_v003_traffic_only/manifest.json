@@ -1,0 +1,134 @@
+{
+  "model_version": "xgb_v003_traffic_only",
+  "frozen_at": "2026-10-25T12:57:00",
+  "status": "frozen_candidate — production'a yayımlanmadı; Ocak 2025 bağımsız testi henüz AÇILMADI",
+  "selection_basis": "Kasım 2024 val (P1) + kronolojik OOF ensemble analizi (p1_oof_ensemble/report.md)",
+  "models": {
+    "h1": {
+      "file": "xgb_h1.json",
+      "sha256": "ff791cc7b3b2739d7e4941bfba7973ff4d37dbd434719709cb64c4f1ebb84f6b",
+      "source": "experiments/traffic_only_baseline/p1_v003_seasonal/both/xgb_h1.json",
+      "best_iteration": 2410,
+      "num_boosted_rounds": 2411,
+      "train_rows": 3729317,
+      "train_s": 833.236095905304,
+      "peak_rss_mb": 1996.668928
+    },
+    "h3": {
+      "file": "xgb_h3.json",
+      "sha256": "14a678ede59c39203e3cdc5ded68e6a96494c835680d1223ec851aadac3ed6d7",
+      "source": "experiments/traffic_only_baseline/p1_v003_seasonal/both/xgb_h3.json",
+      "best_iteration": 2474,
+      "num_boosted_rounds": 2475,
+      "train_rows": 3706572,
+      "train_s": 890.0458509922028,
+      "peak_rss_mb": 2128.44544
+    },
+    "h6": {
+      "file": "xgb_h6.json",
+      "sha256": "7277405e9553d6f69064fac14c8b0d79c3c4536cdd7e74964bf776a7d500a25b",
+      "source": "experiments/traffic_only_baseline/p1_v003_seasonal/both/xgb_h6.json",
+      "best_iteration": 2496,
+      "num_boosted_rounds": 2497,
+      "train_rows": 3680505,
+      "train_s": 884.1658532619476,
+      "peak_rss_mb": 2184.937472
+    }
+  },
+  "feature_contract_sha256": "5cd13758cfb82eb0a506435ecb57287b6b93ed5c1d4b5be2bada1555c8d04388",
+  "cell_encoding": {
+    "sha256": "b88a679507a6389a274ab8ed59cd0a78cf9c2a9fe1e34b7a196cad5bd793687f",
+    "computed_on": "P1.train [2024-02-01 00:00:00, 2024-11-01 00:00:00)",
+    "n_cells": 2458
+  },
+  "training": {
+    "protocol": "P1",
+    "train": [
+      "2024-02-01",
+      "2024-11-01"
+    ],
+    "val": [
+      "2024-11-01",
+      "2024-12-01"
+    ],
+    "sample": "fragment başına %25, random_state = 100 + h + i",
+    "params": {
+      "objective": "reg:squarederror",
+      "tree_method": "hist",
+      "max_depth": 8,
+      "learning_rate": 0.1,
+      "min_child_weight": 10,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "max_bin": 256,
+      "nthread": 8,
+      "seed": 42,
+      "eval_metric": "rmse"
+    },
+    "budget": {
+      "num_boost_round": 2500,
+      "early_stopping_rounds": 150,
+      "metric": "val MAE",
+      "save_best": true
+    }
+  },
+  "data_fingerprint": {
+    "raw_sha256": {
+      "202401": "7fa685ca1bcdece4c57937c11ecacde942daf0a5a131772043c5f1bb06f784fd",
+      "202402": "5ef054b99f4dfe309994898908491411d82d6424585771cdd17ffffa28c352f0",
+      "202403": "d003e701acd94b2f90afb1f8a7bf40ff4b72d6aabf98588a4f57e3a0b9bc2b69",
+      "202404": "baa11d3777960c806eba4807b56965e3bf156dc76625adceff7029e2cd76d2b1",
+      "202405": "a7c63c9ed04bd0227437768919a03570569ca8f3f437611ebc33ee0d413bcde3",
+      "202406": "1812c6336b52b9f8b573844f5ec48d9cfd29836bf7a1b9c8eaa64ee40e65f925",
+      "202407": "20b81a4a74b28412756abc02982ba4a86c495f03da23bf1614f699a4cd8c97cf",
+      "202408": "565ae7d95ae1e6b906afc3952127c0443d21669786837deb5f891f425bd71708",
+      "202409": "36822c0da81c3d1ffa34ae69b763a2f07750947db01cbd0ded332e26f440f06f",
+      "202410": "16f1a2383445d5939769c31ae0cd007b69d171acb195e175bb2110607970c1ca",
+      "202411": "20f11179a5e094d2213c844af1d5d32e1dc7617212edf02f2da49734a6d66669",
+      "202412": "1414f74d6ab36d167fe8647f51e382e040c6cb6d49798d4dc18003324f10364c",
+      "202501": "9bb1e4600ea6bc979ab5084446eacf974ffddf719fc25120451cf87d67ebb4e1"
+    }
+  },
+  "code_sha256": {
+    "app/experiments/p1_common.py": "b23109d2080942443196dd100dc2d72170ddd6964d07c0e9d7d77e808b3294f2",
+    "app/experiments/p1_seasonal.py": "d68ce208de5d82ad485b6e71a02606affed29cf6518abc1d65cd4c78ab97a8e4",
+    "app/experiments/p1_traffic_only.py": "0a85dc1a3952334d1b6d466d0baa4e40be68c13d7acaa09d7b0f3bbd93e4f50c",
+    "app/data/p1_panel.py": "e9a4b358bed40e6a3ea372f0506bcf29691120135de765d0cf9dd45707372338",
+    "app/pipeline/p1_data.py": "7539d75f3dabba3bb1cc1953983c672d55396d217bf4d2a12109a6551c648209",
+    "config/p1_protocol.json": "7104218d9fe97c5ab922411770fd56cbe30b96aacd83f18bcaca8dbd7a70b1e3",
+    "config/corridors.json": "4d3c997b31d041bff93c1bbc0f50f483f03f3be4f83df594bd4e565c82241f10"
+  },
+  "nov_development_metrics_common_rows": [
+    {
+      "horizon": 1,
+      "n": 1663343,
+      "MAE": 3.2287457519929035,
+      "RMSE": 5.0389147603089,
+      "R2": 0.9620497902440733,
+      "MAE_yoğun": 6.055444604556548,
+      "bias_yoğun": 5.264974045445222,
+      "MAE_tekrarlayan_yoğun": 3.399396337430835
+    },
+    {
+      "horizon": 3,
+      "n": 1654560,
+      "MAE": 3.4546407839564517,
+      "RMSE": 5.406940281644242,
+      "R2": 0.9563215238510143,
+      "MAE_yoğun": 7.892321350684035,
+      "bias_yoğun": 7.27743830536446,
+      "MAE_tekrarlayan_yoğun": 4.217881378575005
+    },
+    {
+      "horizon": 6,
+      "n": 1644458,
+      "MAE": 3.4949448783456227,
+      "RMSE": 5.477532368989803,
+      "R2": 0.9552370557319689,
+      "MAE_yoğun": 8.158281104398132,
+      "bias_yoğun": 7.534575137133538,
+      "MAE_tekrarlayan_yoğun": 4.342984575019301
+    }
+  ],
+  "test_used": false
+}
